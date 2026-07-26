@@ -4,6 +4,7 @@
 #include <sstream> 
 #include "clsScreen.h"
 #include "clsInputValidate.h"
+#include "clsAddNewSuppliersScreen.h"
 
 #include "Global.h"
 
@@ -46,7 +47,8 @@ private:
 
     static void _ShowAddNewSupplierScreen()
     {
-        cout << "\nAdd New Supplier Screen Will Be Here.\n";
+        //cout << "\nAdd New Supplier Screen Will Be Here.\n";
+        clsAddNewSuppliersScreen::ShowAddNewSuppliers();
     }
 
     static void _ShowDeleteSupplierScreen()
@@ -141,11 +143,12 @@ public:
             cout << setw(37) << left << "" << "===========================================\n";
             cout << setw(37) << left << "" << "\t\t  Manage Suppliers Management\n";
             cout << setw(37) << left << "" << "===========================================\n";
-            cout << setw(37) << left << "" << "\t[1] List Supplier.\n";
-            cout << setw(37) << left << "" << "\t[2] Add New Supplier.\n";
+            
+            cout << setw(37) << left << "" << "\t[1] Add New Supplier.\n";
+            cout << setw(37) << left << "" << "\t[2] Update Supplier.\n";
             cout << setw(37) << left << "" << "\t[3] Delete Supplier.\n";
-            cout << setw(37) << left << "" << "\t[4] Update Supplier.\n";
-            cout << setw(37) << left << "" << "\t[5] Find Supplier.\n";
+            cout << setw(37) << left << "" << "\t[4] Find Supplier.\n";
+            cout << setw(37) << left << "" << "\t[5] List Supplier.\n";
             cout << setw(37) << left << "" << "\t[6] Main Menue.\n";
             cout << setw(37) << left << "" << "===========================================\n";
 

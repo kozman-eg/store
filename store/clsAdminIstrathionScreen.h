@@ -111,7 +111,7 @@ private:
 public:
 
 
-    static void ShowMainAdminIstrathion()
+    static void ShowMainAdministration()
     {
 
 

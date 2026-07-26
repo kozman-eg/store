@@ -4,9 +4,10 @@
 #include <fstream>
 #include "clsString.h"
 #include "clsPerson.h"
+#include "Global.h"
 using namespace std;
 
-class clsSuppliers : public clsPerson
+class clsSupplier : public clsPerson
 {
 private:
 	enum enMode { EmptyMode, UpdateMode, AddNewMode };
@@ -17,11 +18,11 @@ private:
 	double _Balance;
 	bool _MarkForDelete = false;
 
-	static clsSuppliers _ConvertLineToOneSupplierObject(string Line, string Separator = "#//#")
+	static clsSupplier _ConvertLineToOneSupplierObject(string Line, string Separator = "#//#")
 	{
 		vector<string> vSupplierLineData = clsString::Split(Line, Separator);
 
-		return clsSuppliers
+		return clsSupplier
 		(
 			enMode::UpdateMode,
 			vSupplierLineData[0],
@@ -34,7 +35,7 @@ private:
 		);
 	}
 
-	static string _ConvertOneSupplierObjectToLine(clsSuppliers& Supplier, string Separator = "#//#")
+	static string _ConvertOneSupplierObjectToLine(clsSupplier& Supplier, string Separator = "#//#")
 	{
 		string Line = "";
 
@@ -63,16 +64,16 @@ private:
 		F.close();
 	}
 
-	static void _SaveSuppliersDataToFile(vector<clsSuppliers>& vSuppliers)
+	static void _SaveSuppliersDataToFile(vector<clsSupplier>& vSuppliers)
 	{
 		fstream F;
-		F.open("Suppliers.txt", ios::out);
+		F.open(SuppliesFileName, ios::out);
 
 		string DataLine = "";
 
 		if (F.is_open())
 		{
-			for (clsSuppliers& Supplier : vSuppliers)
+			for (clsSupplier& Supplier : vSuppliers)
 			{
 				if (!Supplier._MarkForDelete)
 				{
@@ -85,12 +86,12 @@ private:
 		}
 	}
 
-	static vector<clsSuppliers> _LoadSuppliersDataFromFile(string FileName)
+	static vector<clsSupplier> _LoadSuppliersDataFromFile()
 	{
-		vector<clsSuppliers> vSuppliers;
+		vector<clsSupplier> vSuppliers;
 
 		fstream F;
-		F.open(FileName, ios::in);
+		F.open(SuppliesFileName, ios::in);
 
 		string Line = "";
 
@@ -107,16 +108,16 @@ private:
 		return vSuppliers;
 	}
 
-	static clsSuppliers _GetEmptySupplierObject()
+	static clsSupplier _GetEmptySupplierObject()
 	{
-		return clsSuppliers(enMode::EmptyMode, "", "", "", "", 0, "", 0);
+		return clsSupplier(enMode::EmptyMode, "", "", "", "", 0, "", 0);
 	}
 
 	void _Update()
 	{
-		vector<clsSuppliers> vSuppliers = _LoadSuppliersDataFromFile("Suppliers.txt");
+		vector<clsSupplier> vSuppliers = _LoadSuppliersDataFromFile();
 
-		for (clsSuppliers& Supplier : vSuppliers)
+		for (clsSupplier& Supplier : vSuppliers)
 		{
 			if (Supplier.ID() == this->ID())
 			{
@@ -134,7 +135,7 @@ private:
 	}
 
 public:
-	clsSuppliers(enMode Mode, string FName, string LName, string Email, string Phone, int ID, string Password, double Balance)
+	clsSupplier(enMode Mode, string FName, string LName, string Email, string Phone, int ID, string Password, double Balance)
 		: clsPerson(FName, LName, Email, Phone)
 	{
 		_Mode = Mode;
@@ -170,12 +171,12 @@ public:
 		return (_Mode == EmptyMode);
 	}
 
-	static clsSuppliers Find(int ID)
+	static clsSupplier Find(int ID)
 	{
 		fstream F;
-		F.open("Suppliers.txt", ios::in);
+		F.open(SuppliesFileName, ios::in);
 
-		clsSuppliers Supplier = _GetEmptySupplierObject();
+		clsSupplier Supplier = _GetEmptySupplierObject();
 
 		if (F.is_open())
 		{
@@ -197,9 +198,9 @@ public:
 		return _GetEmptySupplierObject();
 	}
 
-	static clsSuppliers Find(int ID, string Password)
+	static clsSupplier Find(int ID, string Password)
 	{
-		clsSuppliers Supplier = Find(ID);
+		clsSupplier Supplier = Find(ID);
 
 		if (Supplier.GetPassword() == Password)
 			return Supplier;
@@ -233,7 +234,7 @@ public:
 
 			if (!IsSupplierExist(ID()))
 				return svFailedNotExistObject;
-			else if (FirstName.empty() || LastName.empty())
+			else if (FirstName.empty() || LastName.empty() || Password.empty())
 				return svFailedIncompleteData;
 			else
 			{
@@ -245,7 +246,7 @@ public:
 
 			if (IsSupplierExist(ID()))
 				return svFailedExistObject;
-			else if (FirstName.empty() || LastName.empty())
+			else if (FirstName.empty() || LastName.empty() || Password.empty())
 				return svFailedIncompleteData;
 			else if (Balance() != 0)
 				return svFailedNonZeroBalance;
@@ -260,9 +261,9 @@ public:
 		return svFailedEmptyObject;
 	}
 
-	static clsSuppliers GetNewSupplierObject(int ID)
+	static clsSupplier GetNewSupplierObject(int ID)
 	{
-		return clsSuppliers(enMode::AddNewMode, "", "", "", "", ID, "", 0);
+		return clsSupplier(enMode::AddNewMode, "", "", "", "", ID, "", 0);
 	}
 
 	enSaveResult Delete()
@@ -273,9 +274,9 @@ public:
 			return svFailedNonZeroBalance;
 		else
 		{
-			vector<clsSuppliers> vSuppliers = _LoadSuppliersDataFromFile("Suppliers.txt");
+			vector<clsSupplier> vSuppliers = _LoadSuppliersDataFromFile();
 
-			for (clsSuppliers& Supplier : vSuppliers)
+			for (clsSupplier& Supplier : vSuppliers)
 			{
 				if (Supplier.ID() == ID())
 				{
@@ -290,8 +291,8 @@ public:
 		}
 	}
 
-	static vector<clsSuppliers> GetSuppliersList()
+	static vector<clsSupplier> GetSuppliersList()
 	{
-		return _LoadSuppliersDataFromFile("Suppliers.txt");
+		return _LoadSuppliersDataFromFile();
 	}
 };

@@ -45,6 +45,9 @@
     <ClCompile Include="store.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="clsAddSuppliersScreen.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Global.h">
@@ -93,7 +96,10 @@
       <Filter>Header Files\Screen\MerchantsManagement</Filter>
     </ClInclude>
     <ClInclude Include="clsSupplier.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="clsAddNewSuppliersScreen.h">
+      <Filter>Header Files\Screen\eSuppliesManagement</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

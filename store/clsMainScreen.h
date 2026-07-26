@@ -19,7 +19,7 @@ class clsMainScreen :protected clsScreen
 
 private:
     enum enMainMenueOptions {
-        eAdminIstrathion = 1, eSalesInvoice = 2, ePurchaseInvoice = 3, eExit = 4
+        eAdministration = 1, eSalesInvoice = 2, ePurchaseInvoice = 3, eExit = 4
     };
 
     static short _ReadMainMenueOption()
@@ -40,9 +40,9 @@ private:
         //ShowMainMenue();
     }
 
-    static void _ShowAdminIstrathion()
+    static void _ShowAdministration()
     {
-        clsAdminIstrathionScreen::ShowMainAdminIstrathion();
+        clsAdminIstrathionScreen::ShowMainAdministration();
     }
 
     static void _ShowSalesInvoice()
@@ -68,9 +68,9 @@ private:
         {
 
 
-        case enMainMenueOptions::eAdminIstrathion:
+        case enMainMenueOptions::eAdministration:
             system("cls");
-            _ShowAdminIstrathion();
+            _ShowAdministration();
             break;
 
 
@@ -116,7 +116,7 @@ public:
             cout << setw(37) << left << "" << "===========================================\n";
             cout << setw(37) << left << "" << "\t\t\tMain Menue\n";
             cout << setw(37) << left << "" << "===========================================\n";
-            cout << setw(37) << left << "" << "\t[1] Admin Istrathion.\n";
+            cout << setw(37) << left << "" << "\t[1] Administration.\n";
             cout << setw(37) << left << "" << "\t[2] Sales Invoice.\n";
             cout << setw(37) << left << "" << "\t[3] Purchase Invoice.\n";
             cout << setw(37) << left << "" << "\t[4] Logout.\n";
