@@ -92,5 +92,8 @@
     <ClInclude Include="clsMerchantsManagementScreen.h">
       <Filter>Header Files\Screen\MerchantsManagement</Filter>
     </ClInclude>
+    <ClInclude Include="clsSupplier.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
