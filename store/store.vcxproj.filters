@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Header Files\Core">
+      <UniqueIdentifier>{1b31d4d4-607b-4b51-b526-82a092864363}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Library">
+      <UniqueIdentifier>{9ccb515b-f351-4157-a051-b9a4bcc5767b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Screen">
+      <UniqueIdentifier>{b4106f5c-611e-4d06-8c59-cd87dc7d4b92}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Screen\MainScreen">
+      <UniqueIdentifier>{79d1cfb4-c34d-45bc-8848-0f956ebfd632}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Screen\AdminIstrathionScreen">
+      <UniqueIdentifier>{f827dbb3-ea6c-46a8-8f9a-5f65a389d584}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Screen\ProductsManagement">
+      <UniqueIdentifier>{0d3cd1b7-21e5-4502-8460-b15dcdf577ae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Screen\EmployeesManagement">
+      <UniqueIdentifier>{d023cdfa-fa5e-4f50-aaef-dc740394fdc5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Screen\MerchantsManagement">
+      <UniqueIdentifier>{ed4eaf99-54e1-4020-bf82-44cf131f4405}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Screen\eSuppliesManagement">
+      <UniqueIdentifier>{c609e010-3f72-4de4-92d1-190f750886ae}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="store.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="clsScreen.h">
+      <Filter>Header Files\Screen</Filter>
+    </ClInclude>
+    <ClInclude Include="clsInputValidate.h">
+      <Filter>Header Files\Library</Filter>
+    </ClInclude>
+    <ClInclude Include="clsString.h">
+      <Filter>Header Files\Library</Filter>
+    </ClInclude>
+    <ClInclude Include="clsDate.h">
+      <Filter>Header Files\Library</Filter>
+    </ClInclude>
+    <ClInclude Include="clsUtil.h">
+      <Filter>Header Files\Library</Filter>
+    </ClInclude>
+    <ClInclude Include="clsCheck.h">
+      <Filter>Header Files\Library</Filter>
+    </ClInclude>
+    <ClInclude Include="clsPerson.h">
+      <Filter>Header Files\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="clsEmployee.h">
+      <Filter>Header Files\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="clsMainScreen.h">
+      <Filter>Header Files\Screen\MainScreen</Filter>
+    </ClInclude>
+    <ClInclude Include="clsAdminIstrathionScreen.h">
+      <Filter>Header Files\Screen\AdminIstrathionScreen</Filter>
+    </ClInclude>
+    <ClInclude Include="clsSuppliersManagementScreen.h">
+      <Filter>Header Files\Screen\eSuppliesManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsEmployeesManagementScreen.h">
+      <Filter>Header Files\Screen\EmployeesManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsProductsManagementScreen.h">
+      <Filter>Header Files\Screen\ProductsManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="clsMerchantsManagementScreen.h">
+      <Filter>Header Files\Screen\MerchantsManagement</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
