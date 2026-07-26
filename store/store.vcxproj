@@ -137,6 +137,7 @@
     <ClInclude Include="clsScreen.h" />
     <ClInclude Include="clsString.h" />
     <ClInclude Include="clsSupplier.h" />
+    <ClInclude Include="clsUpdateSuppliersScreen.h" />
     <ClInclude Include="clsUtil.h" />
     <ClInclude Include="Global.h" />
     <ClInclude Include="clsInputValidate.h" />

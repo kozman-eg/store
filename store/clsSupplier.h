@@ -67,7 +67,7 @@ private:
 	static void _SaveSuppliersDataToFile(vector<clsSupplier>& vSuppliers)
 	{
 		fstream F;
-		F.open(SuppliesFileName, ios::out);
+		F.open("Suppliers.txt", ios::out);
 
 		string DataLine = "";
 
@@ -86,12 +86,12 @@ private:
 		}
 	}
 
-	static vector<clsSupplier> _LoadSuppliersDataFromFile()
+	static vector<clsSupplier> _LoadSuppliersDataFromFile(string FileName)
 	{
 		vector<clsSupplier> vSuppliers;
 
 		fstream F;
-		F.open(SuppliesFileName, ios::in);
+		F.open(FileName, ios::in);
 
 		string Line = "";
 
@@ -115,7 +115,7 @@ private:
 
 	void _Update()
 	{
-		vector<clsSupplier> vSuppliers = _LoadSuppliersDataFromFile();
+		vector<clsSupplier> vSuppliers = _LoadSuppliersDataFromFile("Suppliers.txt");
 
 		for (clsSupplier& Supplier : vSuppliers)
 		{
@@ -174,7 +174,7 @@ public:
 	static clsSupplier Find(int ID)
 	{
 		fstream F;
-		F.open(SuppliesFileName, ios::in);
+		F.open("Suppliers.txt", ios::in);
 
 		clsSupplier Supplier = _GetEmptySupplierObject();
 
@@ -274,7 +274,7 @@ public:
 			return svFailedNonZeroBalance;
 		else
 		{
-			vector<clsSupplier> vSuppliers = _LoadSuppliersDataFromFile();
+			vector<clsSupplier> vSuppliers = _LoadSuppliersDataFromFile("Suppliers.txt");
 
 			for (clsSupplier& Supplier : vSuppliers)
 			{
@@ -293,6 +293,6 @@ public:
 
 	static vector<clsSupplier> GetSuppliersList()
 	{
-		return _LoadSuppliersDataFromFile();
+		return _LoadSuppliersDataFromFile("Suppliers.txt");
 	}
 };

@@ -101,5 +101,8 @@
     <ClInclude Include="clsAddNewSuppliersScreen.h">
       <Filter>Header Files\Screen\eSuppliesManagement</Filter>
     </ClInclude>
+    <ClInclude Include="clsUpdateSuppliersScreen.h">
+      <Filter>Header Files\Screen\eSuppliesManagement</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

@@ -5,7 +5,7 @@
 #include "clsScreen.h"
 #include "clsInputValidate.h"
 #include "clsAddNewSuppliersScreen.h"
-
+#include "clsUpdateSuppliersScreen.h"
 #include "Global.h"
 
 
@@ -60,7 +60,8 @@ private:
     static void _ShowUpdateSupplierScreen()
     {
 
-        cout << "\nUpdate Supplier Screen Will Be Here.\n";
+        //cout << "\nUpdate Supplier Screen Will Be Here.\n";
+        clsUpdateSuppliersScreen::ShowUpdateSuppliers();
     }
 
     static void _ShowFindSupplierScreen()

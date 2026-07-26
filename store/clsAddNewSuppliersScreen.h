@@ -32,8 +32,7 @@ public:
 
 		while (clsSupplier::IsSupplierExist(SupplierID))
 		{
-			cout << std::setw(37) << "This ID is already in the system ):\n";
-			msgStream << std::setw(37) << std::left << "Enter Unique ID [100 to 10000]: ";
+			cout << std::setw(37) << "This ID is already in the system!!\n";
 			SupplierID = clsInputValidate::ReadNumberBetween<short>(100, 10000, msgStream.str());
 		}
 

@@ -9,6 +9,29 @@ using namespace std;
 
 class clsInputValidate
 {
+private:
+	static bool _IsCharacterInArr(char CharacterToCheck, char CharctersRange[], short arrLength)
+	{
+		for (int i = 0; i < arrLength; i++)
+		{
+			if (CharacterToCheck == CharctersRange[i])
+				return true;
+		}
+		return false;
+	}
+
+	static char _ReadCharacterInRange(string Message, char CharctersRange[], short arrLength)
+	{
+		char Character;
+
+		do
+		{
+			cout << Message;
+			cin >> Character;
+		} while (!_IsCharacterInArr(Character, CharctersRange, arrLength));
+
+		return Character;
+	}
 
 public:
 
@@ -127,5 +150,11 @@ public:
 	}
 
 
+	// ask user to enter only Y or N and ask user again if he did't enter Y or N
+	static bool ConfirmOperation(string Message)
+	{
+		char YesOrNo[] = { 'Y', 'N' , 'y', 'n' };
 
+		return (toupper(_ReadCharacterInRange(Message, YesOrNo, 4)) == 'Y');
+	}
 };
